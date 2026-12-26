@@ -1,0 +1,230 @@
+{
+  "query": "audit missing parameters",
+  "source_hashes": {
+    "fixture-current.txt": "f187a6ac00176fd06f7da5226766712c9c75f356fbf2d081960b0a3f4b94538b",
+    "fixture-superseded.txt": "7bb68b223d9fb38ae430506a007ae37914d7c39d9a00d59f9e075cd86941f399",
+    "fixture-conflicting.txt": "84db31d90d55ae2389f724a68e56978bd0cfc7d53a3d9cabfbc04b5272fffe54"
+  },
+  "trace": [
+    {
+      "tool": "plan",
+      "fields": [
+        "temperature",
+        "duration",
+        "volume",
+        "speed",
+        "solvent",
+        "wash",
+        "storage"
+      ],
+      "mode": "audit"
+    },
+    {
+      "tool": "select_sources",
+      "considered": [
+        "fixture-current.txt",
+        "fixture-conflicting.txt"
+      ],
+      "excluded": [
+        "fixture-superseded.txt"
+      ],
+      "provisional": false
+    },
+    {
+      "tool": "retrieve",
+      "field": "temperature",
+      "matches": 2
+    },
+    {
+      "tool": "verify",
+      "field": "temperature",
+      "status": "conflict",
+      "distinct_values": 2
+    },
+    {
+      "tool": "retrieve",
+      "field": "duration",
+      "matches": 2
+    },
+    {
+      "tool": "verify",
+      "field": "duration",
+      "status": "verified",
+      "distinct_values": 1
+    },
+    {
+      "tool": "retrieve",
+      "field": "volume",
+      "matches": 2
+    },
+    {
+      "tool": "verify",
+      "field": "volume",
+      "status": "verified",
+      "distinct_values": 1
+    },
+    {
+      "tool": "retrieve",
+      "field": "speed",
+      "matches": 0
+    },
+    {
+      "tool": "verify",
+      "field": "speed",
+      "status": "missing",
+      "distinct_values": 0
+    },
+    {
+      "tool": "retrieve",
+      "field": "solvent",
+      "matches": 1
+    },
+    {
+      "tool": "verify",
+      "field": "solvent",
+      "status": "verified",
+      "distinct_values": 1
+    },
+    {
+      "tool": "retrieve",
+      "field": "wash",
+      "matches": 1
+    },
+    {
+      "tool": "verify",
+      "field": "wash",
+      "status": "verified",
+      "distinct_values": 1
+    },
+    {
+      "tool": "retrieve",
+      "field": "storage",
+      "matches": 0
+    },
+    {
+      "tool": "verify",
+      "field": "storage",
+      "status": "missing",
+      "distinct_values": 0
+    },
+    {
+      "tool": "stop",
+      "status": "needs_review",
+      "no_autonomous_actions": true
+    }
+  ],
+  "findings": [
+    {
+      "field": "temperature",
+      "status": "conflict",
+      "value": null,
+      "evidence": [
+        {
+          "field": "temperature",
+          "value": "20 C",
+          "source": "fixture-current.txt",
+          "line": 3,
+          "quote": "Temperature: 20 C"
+        },
+        {
+          "field": "temperature",
+          "value": "25 C",
+          "source": "fixture-conflicting.txt",
+          "line": 3,
+          "quote": "Temperature: 25 C"
+        }
+      ],
+      "explanation": "Applicable sources disagree. Ask the author; no value selected."
+    },
+    {
+      "field": "duration",
+      "status": "verified",
+      "value": "6 minutes",
+      "evidence": [
+        {
+          "field": "duration",
+          "value": "6 minutes",
+          "source": "fixture-current.txt",
+          "line": 4,
+          "quote": "Duration: 6 minutes"
+        },
+        {
+          "field": "duration",
+          "value": "6 minutes",
+          "source": "fixture-conflicting.txt",
+          "line": 4,
+          "quote": "Duration: 6 minutes"
+        }
+      ],
+      "explanation": "All matching current sources agree textually. No unit conversion or inference."
+    },
+    {
+      "field": "volume",
+      "status": "verified",
+      "value": "8 mL",
+      "evidence": [
+        {
+          "field": "volume",
+          "value": "8 mL",
+          "source": "fixture-current.txt",
+          "line": 5,
+          "quote": "Volume: 8 mL"
+        },
+        {
+          "field": "volume",
+          "value": "8 mL",
+          "source": "fixture-conflicting.txt",
+          "line": 5,
+          "quote": "Volume: 8 mL"
+        }
+      ],
+      "explanation": "All matching current sources agree textually. No unit conversion or inference."
+    },
+    {
+      "field": "speed",
+      "status": "missing",
+      "value": null,
+      "evidence": [],
+      "explanation": "No applicable source explicitly states this parameter."
+    },
+    {
+      "field": "solvent",
+      "status": "verified",
+      "value": "demonstration buffer",
+      "evidence": [
+        {
+          "field": "solvent",
+          "value": "demonstration buffer",
+          "source": "fixture-current.txt",
+          "line": 6,
+          "quote": "Solvent: demonstration buffer"
+        }
+      ],
+      "explanation": "All matching current sources agree textually. No unit conversion or inference."
+    },
+    {
+      "field": "wash",
+      "status": "verified",
+      "value": "two rinses",
+      "evidence": [
+        {
+          "field": "wash",
+          "value": "two rinses",
+          "source": "fixture-current.txt",
+          "line": 7,
+          "quote": "Wash: two rinses"
+        }
+      ],
+      "explanation": "All matching current sources agree textually. No unit conversion or inference."
+    },
+    {
+      "field": "storage",
+      "status": "missing",
+      "value": null,
+      "evidence": [],
+      "explanation": "No applicable source explicitly states this parameter."
+    }
+  ],
+  "status": "needs_review",
+  "message": "Read-only evidence report; it does not authorize experimental execution. A text match is not scientific validation."
+}

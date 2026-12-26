@@ -1,0 +1,5 @@
+Title: Synthetic Example A alternative current revision
+Status: current
+Temperature: 25 C
+Duration: 6 minutes
+Volume: 8 mL

@@ -1,0 +1,6 @@
+Title: Synthetic Example A older revision
+Status: superseded
+Temperature: 35 C
+Duration: 12 minutes
+Volume: 12 mL
+Storage: overnight

@@ -1,0 +1,8 @@
+Title: Synthetic Example A — not a real lab SOP
+Status: current
+Temperature: 20 C
+Duration: 6 minutes
+Volume: 8 mL
+Solvent: demonstration buffer
+Wash: two rinses
+Order: record then inspect
